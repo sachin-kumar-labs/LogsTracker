@@ -1,0 +1,29 @@
+2026-11-27 08:20:00.105 [INFO] [app.server] Starting payment gateway worker service v2.4.1 (SYNTHETIC FIXTURE)
+2026-11-27 08:20:01.420 [INFO] [app.database] Connected to primary database cluster (host=db.internal:5432, pool_size=10)
+2026-11-27 08:20:15.890 [INFO] [app.payment] Processed transaction tx_9918231: status=success, amount=49.99 USD
+2026-11-27 08:21:00.012 [WARNING] [app.cache] Redis cache latency threshold exceeded (elapsed=124ms, limit=100ms)
+2026-11-27 08:21:05.110 [ERROR] [app.payment] GatewayTimeout: Upstream provider payment.gateway.net did not respond within 5000ms
+2026-11-27 08:21:05.112 [ERROR] [app.payment] TransactionFailed: tx_9918232 marked failed due to upstream timeout
+2026-11-27 08:21:06.204 [ERROR] [app.payment] GatewayTimeout: Upstream provider payment.gateway.net did not respond within 5000ms
+2026-11-27 08:21:07.315 [CRITICAL] [app.circuit_breaker] Upstream payment gateway error rate > 50%. Circuit breaker tripped OPEN.
+2026-11-27 08:21:08.001 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918233
+2026-11-27 08:21:09.120 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918234
+2026-11-27 08:21:10.230 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918235
+2026-11-27 08:21:11.340 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918236
+2026-11-27 08:21:12.450 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918237
+2026-11-27 08:21:13.560 [ERROR] [app.database] DatabaseTimeout: Acquired connection idle timeout on worker thread #4
+2026-11-27 08:21:14.670 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918238
+2026-11-27 08:21:15.780 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918239
+2026-11-27 08:21:16.890 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918240
+2026-11-27 08:21:18.001 [CRITICAL] [app.worker] WorkerPoolExhaustion: 0 of 32 worker threads available to process queue
+2026-11-27 08:21:19.110 [ERROR] [app.dispatcher] QueueFullException: Backpressure threshold reached (1000 tasks pending)
+2026-11-27 08:21:20.220 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918241
+2026-11-27 08:21:21.330 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918242
+2026-11-27 08:21:22.440 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918243
+2026-11-27 08:21:23.550 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918244
+2026-11-27 08:21:24.660 [ERROR] [app.database] ConnectionPoolExhausted: Pool max_connections=10 reached with 10 active checkouts
+2026-11-27 08:21:25.770 [CRITICAL] [app.health] HealthCheckFailed: Subsystem 'payment_worker' degraded, error_rate=94.2%
+2026-11-27 08:21:26.880 [ERROR] [app.dispatcher] CircuitBreakerOpenException: Fast failing incoming payment request tx_9918245
+2026-11-27 08:21:30.000 [INFO] [app.circuit_breaker] Half-open probe initiated for payment.gateway.net
+2026-11-27 08:21:35.500 [INFO] [app.payment] Health probe succeeded. Circuit breaker state returned to CLOSED.
+2026-11-27 08:22:00.010 [INFO] [app.worker] Worker pool recovered. All queues processed.

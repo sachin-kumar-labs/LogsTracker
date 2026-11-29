@@ -1,0 +1,10 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-multipart==0.0.34
+charset-normalizer==3.5.3
+pytest==8.4.2
+httpx==0.29.0
+reportlab==5.1.2
+pymupdf==2.2

@@ -1,0 +1,17 @@
+Nov 27 08:12:01 server-prod-01 CRON[18204]: (root) CMD (/usr/local/bin/backup-sync.sh)
+Nov 27 08:12:05 server-prod-01 sshd[18210]: Accepted publickey for deploy from 192.168.1.105 port 54212 ssh2: RSA SHA256:dGhpc2lzYXN5bnRoZXRpY2tleWZpeHR1cmUxMjM0NTY
+Nov 27 08:12:06 server-prod-01 systemd[1]: Started Session 142 of user deploy.
+Nov 27 08:13:10 server-prod-01 sshd[18240]: Failed password for invalid user admin from 192.0.2.45 port 41102 ssh2
+Nov 27 08:13:14 server-prod-01 sshd[18242]: Failed password for invalid user admin from 192.0.2.45 port 41106 ssh2
+Nov 27 08:13:19 server-prod-01 sshd[18245]: Failed password for root from 192.0.2.45 port 41110 ssh2
+Nov 27 08:13:24 server-prod-01 sshd[18249]: Failed password for root from 192.0.2.45 port 41114 ssh2
+Nov 27 08:13:30 server-prod-01 sshd[18252]: Failed password for root from 192.0.2.45 port 41118 ssh2
+Nov 27 08:13:35 server-prod-01 sshd[18256]: Failed password for invalid user test from 192.0.2.45 port 41122 ssh2
+Nov 27 08:13:41 server-prod-01 sshd[18260]: Failed password for invalid user oracle from 192.0.2.45 port 41126 ssh2
+Nov 27 08:13:48 server-prod-01 sshd[18264]: Received disconnect from 192.0.2.45 port 41126:11: Bye Bye [preauth]
+Nov 27 08:13:48 server-prod-01 sshd[18264]: Disconnected from authenticating user oracle 192.0.2.45 port 41126 [preauth]
+Nov 27 08:14:02 server-prod-01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 27 08:14:02 server-prod-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by deploy(uid=1001)
+Nov 27 08:14:03 server-prod-01 sudo: pam_unix(sudo:session): session closed for user root
+Nov 27 08:15:22 server-prod-01 sshd[18290]: Accepted password for sachin from 192.168.1.150 port 55120 ssh2
+Nov 27 08:15:23 server-prod-01 systemd[1]: Started Session 143 of user sachin.

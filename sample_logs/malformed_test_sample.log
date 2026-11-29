@@ -1,0 +1,6 @@
+2026-11-27 08:00:01 [INFO] Valid standard line preceding corrupted content.
+!!!CORRUPT_HEADER_WITHOUT_TIMESTAMP: binary payload test \x00\x01\x02\xFF\xFE\xFD
+Nov 27 08:00:03 server-01 kernel: Valid syslog line in mixed file.
+{"timestamp": "2026-11-27T08:00:04Z", "level": "INFO", "msg": "JSON log format not yet natively supported in v1 parser"}
+RANDOM_UNSTRUCTURED_GARBAGE_NO_LEVEL_NO_IP_NO_DATE_TESTING_UNPARSED_HANDLING
+2026-11-27 08:00:06 [INFO] Final valid line confirming file processing completed to the end.
