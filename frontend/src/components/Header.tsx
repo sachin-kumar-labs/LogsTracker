@@ -7,26 +7,30 @@ import {
   FileJson,
   FileText,
   RotateCcw,
+  Loader2,
+  RefreshCw,
 } from 'lucide-react';
-import type { HealthStatus, UploadResponse } from '../types';
+import type { EngineState, HealthStatus, UploadResponse } from '../types';
 import { apiService } from '../services/api';
 
 interface HeaderProps {
+  engineState: EngineState;
   health: HealthStatus | null;
-  loadingHealth: boolean;
   activeAnalysis: UploadResponse | null;
   onReset: () => void;
   onOpenSidebar: () => void;
   onOpenReportModal?: () => void;
+  onRetryHealth?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  engineState,
   health,
-  loadingHealth,
   activeAnalysis,
   onReset,
   onOpenSidebar,
   onOpenReportModal,
+  onRetryHealth,
 }) => {
   const handleExport = (format: 'csv' | 'json') => {
     if (!activeAnalysis) return;
@@ -115,21 +119,50 @@ export const Header: React.FC<HeaderProps> = ({
           )}
 
           {/* Engine Status Badge */}
-          {loadingHealth ? (
-            <div className="flex items-center text-xs text-[#64748B] bg-[#F8FAFC] px-2.5 py-1.5 rounded-lg border border-[#DCE4EE]">
-              <span className="w-2 h-2 rounded-full bg-slate-300 animate-pulse mr-2" />
-              <span className="hidden md:inline">Connecting engine...</span>
+          {engineState === 'CHECKING' && (
+            <div className="flex items-center text-xs text-[#64748B] bg-[#F8FAFC] px-3 py-1.5 rounded-xl border border-[#DCE4EE]">
+              <span className="w-2 h-2 rounded-full bg-slate-400 animate-pulse mr-2" />
+              <span className="hidden sm:inline">Checking LogsTracker Engine...</span>
+              <span className="sm:hidden">Checking...</span>
             </div>
-          ) : health ? (
-            <div className="flex items-center text-xs font-semibold text-[#059669] bg-[#F0FDF4] px-3 py-1.5 rounded-xl border border-[#BBF7D0] shadow-ms-sm">
+          )}
+
+          {engineState === 'WAKING_UP' && (
+            <div className="flex items-center text-xs font-semibold text-[#92400E] bg-[#FFFBEB] px-3 py-1.5 rounded-xl border border-[#FDE68A] shadow-ms-sm">
+              <Loader2 className="w-3.5 h-3.5 mr-1.5 text-[#D97706] animate-spin" />
+              <span className="hidden sm:inline">Waking up LogsTracker Engine...</span>
+              <span className="sm:hidden">Waking up...</span>
+            </div>
+          )}
+
+          {engineState === 'ONLINE' && (
+            <div
+              className="flex items-center text-xs font-semibold text-[#059669] bg-[#F0FDF4] px-3 py-1.5 rounded-xl border border-[#BBF7D0] shadow-ms-sm"
+              title={health ? `${health.service} (v${health.version})` : 'LogsTracker Engine'}
+            >
               <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-[#059669]" />
-              <span className="hidden sm:inline">Engine Online (8001)</span>
-              <span className="sm:hidden">8001</span>
+              <span className="hidden sm:inline">LogsTracker Engine Online</span>
+              <span className="sm:hidden">Engine Online</span>
             </div>
-          ) : (
-            <div className="flex items-center text-xs font-semibold text-[#E11D48] bg-[#FEF2F2] px-3 py-1.5 rounded-xl border border-[#FECACA]">
-              <AlertTriangle className="w-3.5 h-3.5 mr-1.5 text-[#E11D48]" />
-              <span>Engine Offline</span>
+          )}
+
+          {engineState === 'UNAVAILABLE' && (
+            <div className="flex items-center text-xs font-semibold text-[#E11D48] bg-[#FEF2F2] px-3 py-1.5 rounded-xl border border-[#FECACA] gap-2">
+              <div className="flex items-center">
+                <AlertTriangle className="w-3.5 h-3.5 mr-1.5 text-[#E11D48]" />
+                <span className="hidden sm:inline">Engine temporarily unavailable</span>
+                <span className="sm:hidden">Unavailable</span>
+              </div>
+              {onRetryHealth && (
+                <button
+                  onClick={onRetryHealth}
+                  className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#E11D48] text-white hover:bg-[#BE123C] transition active:scale-[0.98]"
+                  title="Retry engine connection"
+                >
+                  <RefreshCw className="w-2.5 h-2.5 mr-1" />
+                  Retry
+                </button>
+              )}
             </div>
           )}
         </div>

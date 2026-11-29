@@ -29,8 +29,11 @@ apiClient.interceptors.response.use(
 );
 
 export const apiService = {
-  async getHealth(): Promise<HealthStatus> {
-    const res = await apiClient.get<HealthStatus>('/health');
+  async getHealth(signal?: AbortSignal, timeoutMs?: number): Promise<HealthStatus> {
+    const res = await apiClient.get<HealthStatus>('/health', {
+      signal,
+      timeout: timeoutMs ?? 15000,
+    });
     return res.data;
   },
 

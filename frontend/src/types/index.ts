@@ -1,6 +1,8 @@
 export type LogSeverity = 'INFO' | 'WARNING' | 'ERROR' | 'CRITICAL' | 'UNKNOWN';
 export type FindingSeverity = 'INFO' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 
+export type EngineState = 'CHECKING' | 'WAKING_UP' | 'ONLINE' | 'UNAVAILABLE';
+
 export interface HealthStatus {
   status: string;
   service: string;

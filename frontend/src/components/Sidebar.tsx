@@ -13,28 +13,30 @@ import {
   Lock,
   Target,
 } from 'lucide-react';
-import type { HealthStatus, UploadResponse } from '../types';
+import type { EngineState, HealthStatus, UploadResponse } from '../types';
 
 interface SidebarProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
   activeAnalysis: UploadResponse | null;
+  engineState: EngineState;
   health: HealthStatus | null;
-  loadingHealth: boolean;
   isOpen: boolean;
   onClose: () => void;
   onNewUpload: () => void;
+  onRetryHealth?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   onTabChange,
   activeAnalysis,
+  engineState,
   health,
-  loadingHealth,
   isOpen,
   onClose,
   onNewUpload,
+  onRetryHealth,
 }) => {
   const navItems = [
     {
@@ -196,20 +198,40 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-4 border-t border-[#DCE4EE] bg-[#F8FAFC] space-y-2.5 text-xs">
           <div className="flex items-center justify-between">
             <span className="text-[#64748B] font-medium">Backend Engine</span>
-            {loadingHealth ? (
+            {engineState === 'CHECKING' && (
               <span className="inline-flex items-center text-[#64748B]">
                 <span className="w-2 h-2 rounded-full bg-slate-400 animate-pulse mr-1.5" />
-                Connecting...
+                Checking...
               </span>
-            ) : health ? (
-              <span className="inline-flex items-center font-medium text-[#059669]">
+            )}
+            {engineState === 'WAKING_UP' && (
+              <span className="inline-flex items-center font-medium text-[#D97706]">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse mr-1.5" />
+                Waking up...
+              </span>
+            )}
+            {engineState === 'ONLINE' && (
+              <span
+                className="inline-flex items-center font-medium text-[#059669]"
+                title={health ? `${health.service} (v${health.version})` : 'Engine Online'}
+              >
                 <span className="w-2 h-2 rounded-full bg-[#059669] mr-1.5" />
-                Port 8001 Online
+                Engine Online
               </span>
-            ) : (
-              <span className="inline-flex items-center font-medium text-[#E11D48]">
-                <AlertTriangle className="w-3.5 h-3.5 mr-1 text-[#E11D48]" />
-                Engine Offline
+            )}
+            {engineState === 'UNAVAILABLE' && (
+              <span className="inline-flex items-center font-medium text-[#E11D48] gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#E11D48]" />
+                <span>Unavailable</span>
+                {onRetryHealth && (
+                  <button
+                    onClick={onRetryHealth}
+                    className="text-[10px] underline hover:text-[#BE123C]"
+                    title="Retry connection"
+                  >
+                    Retry
+                  </button>
+                )}
               </span>
             )}
           </div>

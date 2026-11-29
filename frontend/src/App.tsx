@@ -12,17 +12,18 @@ import { LogExplorer } from './components/LogExplorer';
 import { ReportConfigModal } from './components/ReportConfigModal';
 import { FindingInvestigationDrawer } from './components/FindingInvestigationDrawer';
 import { EvaluationDashboard } from './components/EvaluationDashboard';
+import { EngineStatusBanner } from './components/EngineStatusBanner';
+import { useEngineHealth } from './hooks/useEngineHealth';
 import { apiService } from './services/api';
 import type {
-  HealthStatus,
   ParsedLogEntry,
   SecurityFinding,
   UploadResponse,
 } from './types';
 
 export const App: React.FC = () => {
-  const [health, setHealth] = useState<HealthStatus | null>(null);
-  const [loadingHealth, setLoadingHealth] = useState<boolean>(true);
+  // Cold-start-aware Smart Engine Wake-up System
+  const { engineState, health, retryAttempt, retry: retryHealthCheck } = useEngineHealth();
 
   // Active analysis session state
   const [activeAnalysis, setActiveAnalysis] = useState<UploadResponse | null>(null);
@@ -52,21 +53,6 @@ export const App: React.FC = () => {
   const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
   const [reportInitialRuleId, setReportInitialRuleId] = useState<string | null>(null);
   const [investigatingFinding, setInvestigatingFinding] = useState<SecurityFinding | null>(null);
-
-  // Check backend health on mount
-  useEffect(() => {
-    const fetchHealth = async () => {
-      try {
-        const res = await apiService.getHealth();
-        setHealth(res);
-      } catch (err) {
-        setHealth(null);
-      } finally {
-        setLoadingHealth(false);
-      }
-    };
-    fetchHealth();
-  }, []);
 
   // Fetch paginated log entries whenever analysis or filters change
   const fetchEntries = useCallback(async () => {
@@ -170,27 +156,35 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         onTabChange={(tab) => setActiveTab(tab)}
         activeAnalysis={activeAnalysis}
+        engineState={engineState}
         health={health}
-        loadingHealth={loadingHealth}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         onNewUpload={handleReset}
+        onRetryHealth={retryHealthCheck}
       />
 
       {/* 2. Main Content Canvas */}
       <div className="flex-1 flex flex-col min-w-0 lg:pl-72 transition-all duration-200">
         {/* Top Header */}
         <Header
+          engineState={engineState}
           health={health}
-          loadingHealth={loadingHealth}
           activeAnalysis={activeAnalysis}
           onReset={handleReset}
           onOpenSidebar={() => setIsSidebarOpen(true)}
           onOpenReportModal={() => handleOpenReportModal()}
+          onRetryHealth={retryHealthCheck}
         />
 
         {/* Page Content */}
         <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+          {/* Cold Start Engine Status Banner */}
+          <EngineStatusBanner
+            engineState={engineState}
+            retryAttempt={retryAttempt}
+            onRetry={retryHealthCheck}
+          />
           {/* Tab: Evaluation & Accuracy Benchmarks */}
           {activeTab === 'evaluation' && (
             <div className="space-y-8 animate-in fade-in duration-200">
