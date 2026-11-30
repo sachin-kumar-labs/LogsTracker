@@ -63,7 +63,22 @@ git clone https://github.com/sachin-kumar-labs/LogsTracker.git
 cd LogsTracker
 ```
 
-### 2. Backend Setup
+### Quick Launch (Windows PowerShell)
+
+Launch both backend and frontend with a single command:
+
+```powershell
+.\start_logs_tracker.ps1
+```
+
+To stop all running services:
+```powershell
+.\stop_logs_tracker.ps1
+```
+
+---
+
+### Manual Setup & Execution
 
 ```powershell
 cd backend
